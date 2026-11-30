@@ -1,0 +1,53 @@
+---
+name: "Moonlight"
+description: |
+  Moonlight streaming client (Sunshine-compatible) for the Raspberry Pi with HAOS.
+  Renders to the pi's HDMI in fullscreen kiosk mode.
+  The Pi is a display+audio client only — the controller is used directly on the Sunshine PC.
+version: "1.0.0"
+slug: "moonlight"
+url: https://github.com/YOUR_USERNAME/haos-moonlight/tree/main/moonlight
+
+arch:
+  - aarch64
+  # NOTE: amd64 intentionally NOT listed — the official moonlight-qt repository
+  # (Cloudsmith) only publishes arm64/armhf .debs; an amd64 build fails at
+  # `apt-get install moonlight-qt` (empty package index for amd64).
+
+startup: application
+init: false
+audio: true
+
+# DRM/KMS devices for display output
+devices:
+  - /dev/dri/card0
+  - /dev/dri/card1
+  - /dev/dri/renderD128
+
+map:
+  - addon_config:rw
+
+privileged:
+  - SYS_ADMIN
+
+# Note: host_network is intentionally not set — the addon reaches the Sunshine PC
+# via the default addon network (LAN). If the Sunshine PC is on a different network,
+# the user can enable `host_network: true` and re-enable.
+
+options:
+  host: "192.168.1.50"
+  app: "Desktop"
+  resolution: ""
+  fullscreen: true
+  auto_restart: true
+  restart_delay: 3
+  scale: ""
+
+schema:
+  host: "str|required"
+  app: "str|?"
+  resolution: "str"
+  fullscreen: bool
+  auto_restart: bool
+  restart_delay: int
+  scale: "str"

@@ -1,0 +1,7 @@
+{
+  "name": "Moonlight HAOS",
+  "url": "https://github.com/Drowss-alt/haos-moonlight-app",
+  "maintainer": "Jeremy Weiss",
+  "description": "Moonlight streaming client (Sunshine PC) for Raspberry Pi with HAOS — kiosk mode. Designed for 1080p/60 HEVC on the Pi 5.",
+  "version": "1.0.0"
+}
