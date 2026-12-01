@@ -37,6 +37,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     pulseaudio-utils \
     libasound2 \
     libusb-0.1-4 \
+    jq \
     && rm -rf /var/lib/apt/lists/*
 
 # Add the official Cloudsmith Moonlight repository (raspbian codename) and

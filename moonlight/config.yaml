@@ -1,0 +1,42 @@
+name: "Moonlight"
+version: "1.0.0"
+slug: "moonlight-haos"
+description: "Moonlight streaming client (Sunshine-compatible) for the Raspberry Pi with HAOS — renders to the Pi's HDMI in fullscreen kiosk mode."
+url: "https://github.com/Drowss-alt/haos-moonlight-app"
+arch:
+  - aarch64
+
+startup: application
+init: false
+audio: true
+
+# DRM/KMS devices for display output
+devices:
+  - /dev/dri/card0
+  - /dev/dri/card1
+  - /dev/dri/renderD128
+
+map:
+  - type: app_config
+    read_only: false
+
+privileged:
+  - SYS_ADMIN
+
+options:
+  host: "10.0.0.229"
+  app: "Desktop"
+  resolution: ""
+  fullscreen: true
+  auto_restart: true
+  restart_delay: 3
+  scale: ""
+
+schema:
+  host: "str"
+  app: "str?"
+  resolution: "str"
+  fullscreen: bool
+  auto_restart: bool
+  restart_delay: int
+  scale: "str"
