@@ -27,12 +27,12 @@ Or from the repository root:
 docker build --platform linux/arm64 -t moonlight-haos:1.0.0 ./moonlight
 ```
 
-## Installing on the Pi (HAOS)
+## Installing on the Pi (HAOS 2026.11+)
 
-1. Push the repo to GitHub (replace `YOUR_USERNAME` in `config.yaml` and `repository.json`).
-2. On the Pi, go to **Settings → Add-ons → Add-ons (repository)** and add the repo URL:
-   `https://github.com/<your-username>/haos-moonlight`
-3. Install the "Moonlight" addon and set the config:
+1. Push the repo to GitHub.
+2. On the Pi, go to **Settings → Apps → Repositories** and add the repo URL:
+   `https://github.com/Drowss-alt/haos-moonlight-app`
+3. Install the "Moonlight" app and set the config:
 
 ```yaml
 host: "192.168.1.50"   # your Sunshine PC
@@ -41,12 +41,10 @@ resolution: ""
 fullscreen: true
 auto_restart: true
 restart_delay: 3
-scale: ""
 ```
 
 ## Notes
 
 - The addon requires `/dev/dri/*` and `/dev/renderD128` access (declared in `config.yaml`).
-- If the Sunshine PC is on a different network, set `host_network: true` and restart the addon.
 - Recommended: run the PC with [Sunshine](https://github.com/Sunshine-Streaming/Sunshine)
   (HEVC for 1080p/60 on the Pi 5).

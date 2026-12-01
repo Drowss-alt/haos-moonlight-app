@@ -30,7 +30,6 @@ options:
   fullscreen: true
   auto_restart: true
   restart_delay: 3
-  scale: ""
 
 schema:
   host: "str"
@@ -39,4 +38,3 @@ schema:
   fullscreen: bool
   auto_restart: bool
   restart_delay: int
-  scale: "str"

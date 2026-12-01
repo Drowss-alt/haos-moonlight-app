@@ -54,11 +54,10 @@ HOST=$(get_opt host "")
 APP=$(get_opt app "Desktop")
 FULLSCREEN=$(get_opt fullscreen "true")
 RESOLUTION=$(get_opt resolution "")
-SCALE=$(get_opt scale "")
 AUTO_RESTART=$(get_opt auto_restart "true")
 RESTART_DELAY=$(get_opt restart_delay "3")
 
-log_info "HOST=$HOST APP=$APP FULLSCREEN=$FULLSCREEN RESOLUTION=$RESOLUTION SCALE=$SCALE AUTO_RESTART=$AUTO_RESTART RESTART_DELAY=$RESTART_DELAY"
+log_info "HOST=$HOST APP=$APP FULLSCREEN=$FULLSCREEN RESOLUTION=$RESOLUTION AUTO_RESTART=$AUTO_RESTART RESTART_DELAY=$RESTART_DELAY"
 
 # Validate required config
 if [ -z "$HOST" ]; then
@@ -107,13 +106,10 @@ fi
 #### Build moonlight-qt command
 MOONLIGHT_ARGS=()
 if [ -n "$FULLSCREEN" ] && [ "$FULLSCREEN" != "false" ]; then
-    MOONLIGHT_ARGS+=("--fullscreen")
+    MOONLIGHT_ARGS+=("--display-mode" "fullscreen")
 fi
 if [ -n "$RESOLUTION" ]; then
     MOONLIGHT_ARGS+=("--resolution" "$RESOLUTION")
-fi
-if [ -n "$SCALE" ]; then
-    MOONLIGHT_ARGS+=("--scale" "$SCALE")
 fi
 MOONLIGHT_ARGS+=("stream" "$HOST" "$APP")
 
