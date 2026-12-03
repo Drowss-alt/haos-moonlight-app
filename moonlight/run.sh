@@ -18,7 +18,7 @@ log_warning() { echo "[moonlight] WARN: $*" >&2; }
 log_error()   { echo "[moonlight] ERROR: $*" >&2; }
 
 log_info "######## Starting Moonlight (EGLFS) ########"
-log_info "$(date) [Version: 1.0.1]"
+log_info "$(date) [Version: 1.0.2]"
 log_info "$(uname -a)"
 
 #### Clean up on exit:
@@ -75,7 +75,8 @@ export NO_AT_BRIDGE=1
 export GTK_USE_PORTAL=0
 export GIO_USE_VFS=local
 export DBUS_SESSION_BUS_TIMEOUT=5000
-export QT_QPA_PLATFORM="eglfs"
+# Leave QT_QPA_PLATFORM unset: Moonlight selects EGLFS itself without X11/Wayland.
+# Pre-setting it bypasses Moonlight's workaround for render-only DRM cards.
 
 #### Start udev (best-effort — on HAOS the host udev already manages /dev)
 log_info "Starting udev daemon and (re-)triggering..."
