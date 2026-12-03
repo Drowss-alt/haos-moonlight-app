@@ -18,7 +18,7 @@ log_warning() { echo "[moonlight] WARN: $*" >&2; }
 log_error()   { echo "[moonlight] ERROR: $*" >&2; }
 
 log_info "######## Starting Moonlight (EGLFS) ########"
-log_info "$(date) [Version: 1.0.0]"
+log_info "$(date) [Version: 1.0.1]"
 log_info "$(uname -a)"
 
 #### Clean up on exit:

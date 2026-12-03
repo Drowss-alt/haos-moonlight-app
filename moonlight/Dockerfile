@@ -3,7 +3,7 @@
 # HAOS Moonlight addon — Moonlight streaming client (Sunshine-compatible).
 #
 # Base: debian:trixie-slim (Debian 13, arm64/aarch64).
-# Mesa 24.x → V3D 7.1 supporté (Pi 5). moonlight-qt via Cloudsmith (bookworm).
+# Trixie Mesa supports the Pi 5's V3D 7.1 GPU. Use the Trixie Moonlight package so FFmpeg ABIs match.
 #
 # Moonlight key + apt source are installed inline (Cloudsmith's official
 # repository) rather than running a remote setup script. The GPG key is
@@ -13,7 +13,7 @@
 
 FROM debian:trixie-slim
 
-ARG RASPBIAN_CODENAME=bookworm
+ARG RASPBIAN_CODENAME=trixie
 ARG DEBIAN_FRONTEND=noninteractive
 ENV DEBIAN_FRONTEND=noninteractive
 
