@@ -43,6 +43,16 @@ auto_restart: true
 restart_delay: 3
 ```
 
+## First-time Sunshine pairing
+
+1. Set `mode: pair` in the Moonlight app configuration and restart the app.
+2. On the Sunshine PC, open `https://localhost:47990`, choose **PIN**, and enter
+   the code displayed on the Pi's HDMI screen. Wait for the pairing confirmation.
+3. Set `mode: stream` and start or restart the app.
+
+Moonlight stores the client identity in the app's persistent `/data/moonlight-config`
+folder, so normal restarts and updates keep the pairing.
+
 ## Notes
 
 - The addon requires `/dev/dri/*` and `/dev/renderD128` access (declared in `config.yaml`).

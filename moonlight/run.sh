@@ -18,7 +18,7 @@ log_warning() { echo "[moonlight] WARN: $*" >&2; }
 log_error()   { echo "[moonlight] ERROR: $*" >&2; }
 
 log_info "######## Starting Moonlight (EGLFS) ########"
-log_info "$(date) [Version: 1.0.2]"
+log_info "$(date) [Version: 1.0.3]"
 log_info "$(uname -a)"
 
 #### Clean up on exit:
@@ -50,6 +50,7 @@ if [ ! -f "$OPTIONS_FILE" ]; then
     exit 1
 fi
 
+MODE=$(get_opt mode "stream")
 HOST=$(get_opt host "")
 APP=$(get_opt app "Desktop")
 FULLSCREEN=$(get_opt fullscreen "true")
@@ -57,7 +58,12 @@ RESOLUTION=$(get_opt resolution "")
 AUTO_RESTART=$(get_opt auto_restart "true")
 RESTART_DELAY=$(get_opt restart_delay "3")
 
-log_info "HOST=$HOST APP=$APP FULLSCREEN=$FULLSCREEN RESOLUTION=$RESOLUTION AUTO_RESTART=$AUTO_RESTART RESTART_DELAY=$RESTART_DELAY"
+log_info "MODE=$MODE HOST=$HOST APP=$APP FULLSCREEN=$FULLSCREEN RESOLUTION=$RESOLUTION AUTO_RESTART=$AUTO_RESTART RESTART_DELAY=$RESTART_DELAY"
+
+case "$MODE" in
+    stream|pair) ;;
+    *) log_error "'mode' must be 'stream' or 'pair'"; exit 1 ;;
+esac
 
 # Validate required config
 if [ -z "$HOST" ]; then
@@ -102,6 +108,16 @@ find /dev/dri/ -maxdepth 1 -type c -name 'card[0-9]*' 2>/dev/null | sed 's/^/  /
 if [ -z "$(find /dev/dri/ -maxdepth 1 -type c -name 'card[0-9]*' 2>/dev/null)" ]; then
     log_error "No DRM video cards detected. Exiting."
     exit 1
+fi
+
+# Keep Moonlight's QSettings identity and paired hosts across app rebuilds.
+export XDG_CONFIG_HOME=/data/moonlight-config
+install -d -m 0700 -- "$XDG_CONFIG_HOME"
+
+if [ "$MODE" = pair ]; then
+    log_info "Starting Sunshine pairing; enter the PIN shown on the HDMI screen."
+    moonlight-qt pair "$HOST"
+    exit 0
 fi
 
 #### Build moonlight-qt command
