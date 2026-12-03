@@ -2,9 +2,8 @@
 #
 # HAOS Moonlight addon — Moonlight streaming client (Sunshine-compatible).
 #
-# Base: debian:bookworm-slim (Debian 12, arm64/aarch64 + amd64).
-# moonlight-qt ships as a Debian/raspbian .deb, not in Alpine (HAOS standard) —
-# debian:bookworm-slim gives us a close-enough base with the same package format.
+# Base: debian:trixie-slim (Debian 13, arm64/aarch64).
+# Mesa 24.x → V3D 7.1 supporté (Pi 5). moonlight-qt via Cloudsmith (bookworm).
 #
 # Moonlight key + apt source are installed inline (Cloudsmith's official
 # repository) rather than running a remote setup script. The GPG key is
@@ -12,7 +11,7 @@
 # verified by apt, with no shell-execution of remote code.
 #
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 ARG RASPBIAN_CODENAME=bookworm
 ARG DEBIAN_FRONTEND=noninteractive
