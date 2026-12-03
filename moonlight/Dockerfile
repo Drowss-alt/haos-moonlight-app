@@ -46,7 +46,7 @@ ARG MOONLIGHT_REPO_BASE_URL=https://dl.cloudsmith.io/public/moonlight-game-strea
 ARG MOONLIGHT_KEYRING_PATH=/usr/share/keyrings/moonlight-game-streaming-moonlight-qt-archive-keyring.gpg
 RUN set -eux; \
     mkdir -p /usr/share/keyrings /etc/apt/sources.list.d; \
-    curl -1sLf "https://dl.cloudsmith.io/public/moonlight-game-streaming/moonlight-qt/gpg.2F6AE14E1C660D44.key" \
+    curl -sLf "https://dl.cloudsmith.io/public/moonlight-game-streaming/moonlight-qt/gpg.2F6AE14E1C660D44.key" \
         | gpg --dearmor > "${MOONLIGHT_KEYRING_PATH}"; \
     chmod 0644 "${MOONLIGHT_KEYRING_PATH}"; \
     { \
